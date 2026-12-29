@@ -38,7 +38,7 @@ h1{font-size:min(26vw,210px);line-height:1.05;margin:0;color:#18141a;text-shadow
 const carga=document.getElementById('carga'),tinta=document.getElementById('tinta'),que=document.getElementById('que');
 window.tocListo=()=>{tinta.style.transform='scaleX(1)';carga.classList.add('lista');setTimeout(()=>carga.remove(),500)};
 const falla=m=>{que.style.color='#ff8f6a';que.textContent='No se pudo abrir: '+(m&&m.message||m);console.error(m)};
-const cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":20885332,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, falta=Engine.getMissingFeatures({threads:false});
+const cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":20890100,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, falta=Engine.getMissingFeatures({threads:false});
 if(falta.length) falla('a este navegador le falta '+falta.join(', '));
 else new Engine(cfg).startGame({onProgress:(a,b)=>{if(b>0){tinta.style.transform='scaleX('+(a/b*.92)+')';if(a>=b)que.textContent='Colgando la red...'}}}).catch(falla);
 </script>
