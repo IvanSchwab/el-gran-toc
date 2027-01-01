@@ -14,7 +14,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#17120f;touch-action:n
 #carga{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#18141a;font-family:Cartel,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;transition:opacity .35s;
  background:radial-gradient(circle,transparent 45%,rgba(20,10,8,.75)),repeating-conic-gradient(from 4deg,#d6a442 0 9deg,#b8321f 9deg 18deg)}
 #carga.lista{opacity:0;pointer-events:none}
-h1{font-size:min(26vw,210px);line-height:1.05;margin:0;color:#18141a;text-shadow:.035em .035em 0 #e9dab4;font-weight:400}
+#logo{width:min(84vw,640px);height:auto;aspect-ratio:774/240}
 /* La pelota se mueve solo con transform: el navegador la anima aparte y sigue aunque el juego esté ocupando todo. */
 .pista{position:relative;width:260px;height:130px}
 .pelota{position:absolute;left:116px;top:0;width:26px;height:26px;border-radius:50%;background:#fff8e4;border:4px solid #18141a;box-sizing:border-box;will-change:transform;animation:pica .5s cubic-bezier(.5,0,.9,.5) infinite alternate}
@@ -30,7 +30,7 @@ h1{font-size:min(26vw,210px);line-height:1.05;margin:0;color:#18141a;text-shadow
 </head>
 <body>
 <canvas id="canvas" tabindex="0">Tu navegador no puede mostrar el juego.</canvas>
-<div id="carga"><h1>Toc Toc</h1><div class="pista"><div class="pelota"></div><div class="paleta"></div></div>
+<div id="carga"><img id="logo" src="logo.webp" alt="Toc Toc"><div class="pista"><div class="pelota"></div><div class="paleta"></div></div>
 <div class="pie"><div id="que">Trayendo la mesa...</div><div class="barra"><div class="tinta" id="tinta"></div></div></div></div>
 <noscript>Hace falta JavaScript para jugar.</noscript>
 <script src="index.js"></script>
@@ -38,7 +38,7 @@ h1{font-size:min(26vw,210px);line-height:1.05;margin:0;color:#18141a;text-shadow
 const carga=document.getElementById('carga'),tinta=document.getElementById('tinta'),que=document.getElementById('que');
 window.tocListo=()=>{tinta.style.transform='scaleX(1)';carga.classList.add('lista');setTimeout(()=>carga.remove(),500)};
 const falla=m=>{que.style.color='#ff8f6a';que.textContent='No se pudo abrir: '+(m&&m.message||m);console.error(m)};
-const cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21078648,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, falta=Engine.getMissingFeatures({threads:false});
+const cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27641488,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, falta=Engine.getMissingFeatures({threads:false});
 if(falta.length) falla('a este navegador le falta '+falta.join(', '));
 else new Engine(cfg).startGame({onProgress:(a,b)=>{if(b>0){tinta.style.transform='scaleX('+(a/b*.92)+')';if(a>=b)que.textContent='Colgando la red...'}}}).catch(falla);
 </script>
